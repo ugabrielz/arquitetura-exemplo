@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Forma Arquitetura</title>
+<meta name="description" content="Landing page exemplo para escritórios de arquitetura com visual sofisticado, tons neutros, contrastes elegantes e estética inspirada na natureza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2EB;
+  --bg-soft:#EDE6DC;
+  --panel:#EDE6DC;
+  --card:#F6F2EB;
+  --line:#B7ADA7;
+  --text:#5E5652;
+  --muted:#8A817C;
+  --accent:#8A817C;
+  --accent-2:#B7ADA7;
+  --deep:#5E5652;
+  --shadow:0 18px 40px rgba(94,86,82,.12);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(92%,1180px);margin:auto;max-width:100%}
+
+.topbar{
+  background:#ebe6dc;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:.92rem;
+}
+.topbar-wrap{
+  min-height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.topbar-info{display:flex;gap:18px;flex-wrap:wrap}
+.topbar-social{display:flex;gap:14px;color:var(--deep)}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(244,241,235,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:transform .35s ease;
+}
+header.hide{transform:translateY(-100%)}
+.nav{
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo-wrap{display:flex;flex-direction:column;gap:4px}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;
+  font-weight:600;
+  letter-spacing:.3px;
+  color:var(--deep);
+}
+.logo-sub{
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:.74rem;
+}
+.nav-links{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.nav-links a{color:#4e554d;transition:.25s;font-size:.96rem}
+.nav-links a:hover{color:var(--deep)}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:54px;
+  padding:0 26px;
+  border-radius:999px;
+  font-weight:700;
+  transition:.25s ease;
+  border:1px solid transparent;
+}
+.btn-primary{
+  background:var(--deep);
+  color:#fff !important;
+  box-shadow:0 12px 24px rgba(94,86,82,.16);
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-outline{
+  border-color:var(--line);
+  color:var(--deep);
+  background:rgba(255,255,255,.45);
+}
+.btn-outline:hover{background:#fff}
+
+.hero{padding:92px 0 74px}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:34px;
+  align-items:center;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#f9f6f0;
+  color:var(--deep);
+  margin-bottom:22px;
+  font-size:.9rem;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,5vw,5.3rem);
+  line-height:.97;
+  max-width:11ch;
+  margin-bottom:20px;
+  color:var(--deep);
+}
+.hero p{
+  color:var(--muted);
+  max-width:60ch;
+  font-size:1.04rem;
+  margin-bottom:30px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.hero-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.metric{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.metric strong{display:block;color:var(--deep);font-size:1.08rem;margin-bottom:4px}
+.metric span{color:var(--muted);font-size:.92rem}
+
+.hero-panel{
+  background:linear-gradient(180deg,#EDE6DC,#F6F2EB);
+  border:1px solid #B7ADA7;
+  border-radius:30px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.panel-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  color:#fff;
+  background:rgba(94,86,82,.75);
+  margin-bottom:18px;
+  font-size:.82rem;
+}
+.hero-panel h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.3rem;
+  line-height:1.1;
+  margin-bottom:12px;
+  color:var(--deep);
+}
+.hero-panel p{
+  color:var(--muted);
+}
+.panel-grid{display:grid;gap:14px}
+.panel-card{
+  padding:16px 18px;
+  border-radius:18px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(4px);
+}
+.panel-card strong{color:var(--deep)}
+.panel-card span{color:var(--muted)}
+
+section{padding:84px 0}
+.section-head{
+  text-align:center;
+  max-width:790px;
+  margin:0 auto 50px;
+}
+.eyebrow{
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:.78rem;
+  font-weight:700;
+  display:block;
+  margin-bottom:10px;
+}
+.section-head h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,4vw,4rem);
+  margin-bottom:12px;
+  color:var(--deep);
+}
+.section-head p{color:var(--muted)}
+
+.services{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.service-card,.feature-card,.team-card,.client-card,.contact-card,.media-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:var(--shadow);
+}
+.service-card .num{
+  display:inline-flex;
+  width:42px;height:42px;
+  align-items:center;justify-content:center;
+  border-radius:50%;
+  background:#EDE6DC;
+  color:var(--deep);
+  font-weight:700;
+  margin-bottom:16px;
+}
+.service-card h3,.feature-card h3,.team-card h3,.contact-card h3,.media-card h3{font-size:1.08rem;margin-bottom:10px;color:var(--deep)}
+.service-card p,.feature-card p,.team-card p,.client-card p,.contact-card p,.media-card p,.about-content p{color:var(--muted)}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:28px;
+  align-items:stretch;
+}
+.about-visual{
+  min-height:380px;
+  border-radius:30px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.08)), linear-gradient(135deg,#F6F2EB,#EDE6DC 40%, #EDE6DC);
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.about-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;
+  line-height:1.1;
+  max-width:14ch;
+  margin-bottom:14px;
+  color:var(--deep);
+}
+.about-small{color:#8A817C;max-width:42ch}
+.about-content{display:flex;flex-direction:column;justify-content:center}
+.about-content h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,4vw,4rem);
+  margin-bottom:16px;
+  color:var(--deep);
+}
+.about-points{display:grid;gap:14px;margin-top:22px}
+.about-point{
+  padding:18px 20px;
+  border-radius:18px;
+  background:#f8f4ec;
+  border:1px solid var(--line);
+}
+.about-point strong{display:block;color:var(--deep);margin-bottom:6px}
+
+.features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.team-avatar{
+  width:74px;height:74px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#F6F2EB,#EDE6DC);
+  color:var(--deep);font-weight:700;font-size:1.1rem;
+  margin-bottom:16px;
+}
+.team-role{color:var(--accent);font-size:.9rem;margin-bottom:6px}
+
+.media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.media-card{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,#f6f2ea,#ede7db)}
+.media-badge{
+  display:inline-flex;width:max-content;padding:8px 12px;border-radius:999px;
+  font-size:.78rem;color:var(--deep);border:1px solid var(--line);
+  margin-bottom:16px;background:#fff
+}
+
+.clients{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.client-card{display:flex;align-items:center;justify-content:center;min-height:110px;font-weight:700;color:var(--muted);background:#f6f2e9}
+
+.cta-band{
+  background:linear-gradient(135deg,#F6F2EB,#EDE6DC);
+  border:1px solid #B7ADA7;
+  border-radius:30px;
+  padding:34px;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.cta-band h3{font-family:'Cormorant Garamond',serif;font-size:clamp(2.1rem,3vw,3rem);margin-bottom:8px;color:var(--deep)}
+.cta-band p{color:#8A817C;max-width:58ch}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:.92fr 1.08fr;
+  gap:22px;
+}
+.contact-list{display:grid;gap:12px;margin-top:16px}
+.contact-list div{
+  padding:14px 16px;
+  border-radius:16px;
+  background:#f7f3eb;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.form{display:grid;gap:14px}
+.form input,.form textarea,.form select{
+  width:100%;
+  padding:15px 16px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:#fcfaf6;
+  color:var(--text);
+  font:inherit;
+  outline:none;
+}
+.form textarea{min-height:150px;resize:vertical}
+
+footer{
+  padding:30px 0 42px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+}
+.footer-wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.whatsapp{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  width:62px;height:62px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#1ebe5c);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  box-shadow:0 16px 35px rgba(37,211,102,.28);
+  z-index:1200;
+}
+.whatsapp svg{width:28px;height:28px;fill:currentColor}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease, transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-38px);transition:opacity .8s ease, transform .8s ease}
+.reveal-left.show{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(38px);transition:opacity .8s ease, transform .8s ease}
+.reveal-right.show{opacity:1;transform:none}
+.delay-1{transition-delay:.08s}
+.delay-2{transition-delay:.16s}
+.delay-3{transition-delay:.24s}
+.delay-4{transition-delay:.32s}
+
+@media (max-width:1120px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .features,.clients,.media-grid,.team{grid-template-columns:repeat(2,1fr)}
+  .hero h1{max-width:100%}
+}
+@media (max-width:760px){
+  *{max-width:100%;}
+  .topbar-wrap,.nav{justify-content:center;text-align:center}
+  .nav-links a:not(.btn){display:none}
+  .hero,section{padding:64px 0}
+  .hero-actions{flex-direction:column}
+  .btn{width:100%}
+  .hero-metrics,.services,.features,.team,.media-grid,.clients{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;align-items:flex-start}
+  .about-visual{min-height:280px}
+  .whatsapp{width:58px;height:58px;right:14px;bottom:14px}
+  .reveal,.reveal-left,.reveal-right{opacity:0;transform:translateY(26px);transition:opacity .75s ease, transform .75s ease}
+  .reveal.show,.reveal-left.show,.reveal-right.show{opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-wrap">
+    <div class="topbar-info">
+      <span>Atendimento sob agendamento</span>
+      <span>Projetos residenciais, comerciais e interiores</span>
+    </div>
+    <div class="topbar-social">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <div class="logo-wrap">
+      <div class="logo">Studio Forma</div>
+      <div class="logo-sub">Arquitetura & Interiores</div>
+    </div>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato" class="btn btn-primary">Solicitar atendimento</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal-left">
+        <div class="badge">Arquitetura contemporânea com essência natural</div>
+        <h1>Espaços pensados para acolher, inspirar e durar.</h1>
+        <p>Uma landing page de exemplo para escritórios de arquitetura com estética refinada, tons neutros, contrastes elegantes e elementos visuais que remetem à natureza, à luz e à matéria.</p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn btn-primary">Quero tirar meu projeto do papel</a>
+          <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric reveal delay-1">
+            <strong>Projetos autorais</strong>
+            <span>com atenção à identidade de cada cliente</span>
+          </div>
+          <div class="metric reveal delay-2">
+            <strong>Estética atemporal</strong>
+            <span>materiais, textura e composição equilibrada</span>
+          </div>
+          <div class="metric reveal delay-3">
+            <strong>Processo sensível</strong>
+            <span>do conceito à entrega com clareza</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel reveal-right">
+        <div class="panel-tag">Landing page exemplo</div>
+        <h3>Design limpo, natural e sofisticado para transmitir valor</h3>
+        <p>Essa estrutura foi pensada para estúdios e escritórios que querem apresentar seus projetos com mais sensibilidade visual, sem perder clareza, sofisticação e foco em conversão.</p>
+        <div class="panel-grid">
+          <div class="panel-card">
+            <strong>Estética alinhada ao segmento</strong>
+            <span>Paleta natural, blocos leves e visual editorial para reforçar percepção premium.</span>
+          </div>
+          <div class="panel-card">
+            <strong>Apresentação mais desejável</strong>
+            <span>O visitante entende rapidamente o estilo do escritório e sente confiança no primeiro contato.</span>
+          </div>
+          <div class="panel-card">
+            <strong>Experiência mais envolvente</strong>
+            <span>Textos objetivos, ritmo visual elegante e chamadas para ação em pontos estratégicos.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Serviços</span>
+        <h2>Projetos que unem funcionalidade, beleza e permanência</h2>
+        <p>Organize aqui os principais serviços do escritório, destacando o olhar autoral e a experiência que você oferece em cada etapa.</p>
+      </div>
+
+      <div class="services">
+        <article class="service-card reveal delay-1">
+          <div class="num">01</div>
+          <h3>Arquitetura Residencial</h3>
+          <p>Casas e apartamentos pensados para refletir rotina, conforto e identidade.</p>
+        </article>
+        <article class="service-card reveal delay-2">
+          <div class="num">02</div>
+          <h3>Interiores</h3>
+          <p>Ambientes acolhedores com composição equilibrada, materiais naturais e personalidade.</p>
+        </article>
+        <article class="service-card reveal delay-3">
+          <div class="num">03</div>
+          <h3>Projetos Comerciais</h3>
+          <p>Espaços que fortalecem marca, experiência do cliente e funcionalidade operacional.</p>
+        </article>
+        <article class="service-card reveal delay-4">
+          <div class="num">04</div>
+          <h3>Acompanhamento de Obra</h3>
+          <p>Suporte técnico e sensível para garantir coerência entre projeto e execução.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-quote">Arquitetura feita para ser vivida com leveza e intenção.</div>
+        <div class="about-small">Essa seção pode apresentar o estúdio de forma mais emocional, conectando processo criativo, escuta e visão estética.</div>
+      </div>
+      <div class="about-content reveal-right">
+        <h2>Sobre o escritório</h2>
+        <p>O Studio Forma desenvolve projetos que equilibram sensibilidade, técnica e permanência. Cada espaço nasce da escuta atenta do cliente, do entendimento do contexto e da busca por ambientes que tenham presença, funcionalidade e alma.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <strong>Processo autoral</strong>
+            Cada projeto é construído com repertório estético, leitura do espaço e decisões coerentes com o estilo de vida do cliente.
+          </div>
+          <div class="about-point">
+            <strong>Estética natural</strong>
+            Tons terrosos, texturas orgânicas, luz e materialidade aparecem como parte da identidade visual do escritório.
+          </div>
+          <div class="about-point">
+            <strong>Clareza em cada etapa</strong>
+            Atendimento próximo, direção segura e uma jornada de projeto mais fluida do início ao fim.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Projetos em destaque</span>
+        <h2>Um portfólio que transmite atmosfera e intenção</h2>
+        <p>Esses blocos podem receber fotos de projetos reais, com títulos curtos e descrições que reforcem conceito, estilo e experiência.</p>
+      </div>
+
+      <div class="media-grid">
+        <article class="media-card reveal delay-1">
+          <div class="media-badge">Residencial</div>
+          <h3>Casa Refúgio</h3>
+          <p>Integração entre luz natural, texturas suaves e sensação de acolhimento.</p>
+        </article>
+        <article class="media-card reveal delay-2">
+          <div class="media-badge">Interiores</div>
+          <h3>Apartamento Horizonte</h3>
+          <p>Base neutra, materiais naturais e desenho elegante para o dia a dia.</p>
+        </article>
+        <article class="media-card reveal delay-3">
+          <div class="media-badge">Comercial</div>
+          <h3>Estúdio Essência</h3>
+          <p>Projeto pensado para reforçar marca, fluxo e presença visual com delicadeza.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Diferenciais</span>
+        <h2>O que torna a apresentação do escritório mais forte</h2>
+        <p>Uma landing bem construída não mostra apenas serviços. Ela comunica estilo, posicionamento e valor percebido.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature-card reveal delay-1">
+          <h3>Visual editorial</h3>
+          <p>Composição limpa e elegante para transmitir sofisticação sem excessos.</p>
+        </article>
+        <article class="feature-card reveal delay-2">
+          <h3>Paleta natural</h3>
+          <p>Tons neutros e verdes acinzentados reforçam a relação com matéria e natureza.</p>
+        </article>
+        <article class="feature-card reveal delay-3">
+          <h3>Ritmo visual leve</h3>
+          <p>Espaços em branco, blocos bem distribuídos e leitura agradável.</p>
+        </article>
+        <article class="feature-card reveal delay-4">
+          <h3>Foco em desejo</h3>
+          <p>A página valoriza percepção estética e conduz o visitante ao contato.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Equipe</span>
+        <h2>Profissionais que transformam visão em espaço</h2>
+        <p>Em um projeto real, aqui entram os arquitetos, designers e parceiros com foto, função e breve apresentação.</p>
+      </div>
+
+      <div class="team">
+        <article class="team-card reveal delay-1">
+          <div class="team-avatar">SF</div>
+          <div class="team-role">Arquiteta fundadora</div>
+          <h3>Nome da Arquiteta</h3>
+          <p>Responsável pelo conceito criativo, direção estética e experiência do cliente.</p>
+        </article>
+        <article class="team-card reveal delay-2">
+          <div class="team-avatar">AI</div>
+          <div class="team-role">Arquitetura de interiores</div>
+          <h3>Nome do Profissional</h3>
+          <p>Atua na composição dos ambientes, escolha de materiais e detalhamento técnico.</p>
+        </article>
+        <article class="team-card reveal delay-3">
+          <div class="team-avatar">GO</div>
+          <div class="team-role">Gestão de obra</div>
+          <h3>Nome do Gestor</h3>
+          <p>Coordena fornecedores, cronograma e execução para garantir coerência e qualidade.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h3>Seu espaço pode começar aqui</h3>
+          <p>Use esta faixa para incentivar o visitante a iniciar uma conversa sobre seu projeto residencial, comercial ou de interiores.</p>
+        </div>
+        <a href="#contato" class="btn btn-primary">Solicitar atendimento</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container contact-grid">
+      <div class="contact-card reveal-left">
+        <h3>Entre em contato</h3>
+        <p>Direcione o visitante para WhatsApp, reunião inicial ou briefing com os dados principais do escritório.</p>
+        <div class="contact-list">
+          <div><strong>WhatsApp:</strong> (00) 00000-0000</div>
+          <div><strong>E-mail:</strong> contato@studioforma.com.br</div>
+          <div><strong>Localização:</strong> São José do Rio Preto/SP</div>
+          <div><strong>Atendimento:</strong> Segunda a sexta, com agendamento prévio</div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal-right">
+        <h3>Fale sobre seu projeto</h3>
+        <form class="form">
+          <input type="text" placeholder="Seu nome">
+          <input type="email" placeholder="Seu e-mail">
+          <input type="tel" placeholder="Seu WhatsApp">
+          <select>
+            <option>Selecione o tipo de projeto</option>
+            <option>Arquitetura Residencial</option>
+            <option>Interiores</option>
+            <option>Projeto Comercial</option>
+            <option>Acompanhamento de Obra</option>
+          </select>
+          <textarea placeholder="Conte um pouco sobre o espaço e o que você deseja"></textarea>
+          <button type="submit" class="btn btn-primary">Enviar briefing inicial</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-wrap">
+    <div>© 2026 Studio Forma Arquitetura — Exemplo de landing page.</div>
+    <div>Design com tons neutros, contrastes elegantes e inspiração natural.</div>
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5500000000000" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.11 17.22c-.27-.14-1.6-.79-1.84-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.18-1.33-.81-.72-1.36-1.6-1.52-1.87-.16-.27-.02-.41.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.52-.45-.45-.61-.45h-.52c-.18 0-.48.07-.73.34s-.95.93-.95 2.27.98 2.64 1.11 2.82c.14.18 1.92 2.93 4.65 4.11.65.28 1.15.45 1.54.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.06-.11-.24-.18-.5-.32zM16.05 27h-.01a11 11 0 0 1-5.6-1.53L5 26.91l1.47-5.32A10.94 10.94 0 0 1 5.06 16C5.06 9.95 9.98 5.03 16.04 5.03c2.94 0 5.7 1.14 7.78 3.22A10.9 10.9 0 0 1 27 16c0 6.05-4.92 11-10.95 11zm9.32-20.32A13.08 13.08 0 0 0 16.05 2.8C8.8 2.8 2.9 8.7 2.9 15.96c0 2.32.61 4.58 1.76 6.56L2.8 29.2l6.84-1.79a13.2 13.2 0 0 0 6.4 1.64h.01c7.25 0 13.15-5.9 13.15-13.15 0-3.51-1.37-6.8-3.83-9.22z"/></svg>
+</a>
+
+<script>
+const isMobile = window.matchMedia('(max-width: 760px)').matches;
+const header = document.querySelector('header');
+let lastScroll = window.pageYOffset;
+
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll <= 10) {
+    header.classList.remove('hide');
+    lastScroll = currentScroll;
+    return;
+  }
+  if (currentScroll > lastScroll) {
+    header.classList.add('hide');
+  } else {
+    header.classList.remove('hide');
+  }
+  lastScroll = currentScroll;
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      if (isMobile) entry.target.style.transitionDelay = entry.target.dataset.delay || '0s';
+    }
+  });
+}, {
+  threshold: isMobile ? 0.08 : 0.14,
+  rootMargin: isMobile ? '0px 0px -20px 0px' : '0px 0px -50px 0px'
+});
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el) => {
+  const delayClass = [...el.classList].find(cls => cls.startsWith('delay-'));
+  const delayMap = {
+    'delay-1': '.08s',
+    'delay-2': '.16s',
+    'delay-3': '.24s',
+    'delay-4': '.32s'
+  };
+  if (delayClass && isMobile) el.dataset.delay = delayMap[delayClass] || '0s';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
